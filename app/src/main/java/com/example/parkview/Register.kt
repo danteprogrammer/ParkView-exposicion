@@ -18,7 +18,6 @@ class Register : Fragment() {
     private lateinit var auth: FirebaseAuth
     private lateinit var database: FirebaseDatabase
 
-    // Declarar las vistas aquí para poder acceder a ellas fácilmente
     private lateinit var etNameRegister: EditText
     private lateinit var etEmailRegister: EditText
     private lateinit var etPasswordRegister: EditText
@@ -35,30 +34,21 @@ class Register : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Inicializar Firebase Auth y Realtime Database
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance()
 
-        // Referenciar los elementos de la UI con los IDs correctos
         etNameRegister = view.findViewById(R.id.et_name_register)
         etEmailRegister = view.findViewById(R.id.et_email_register)
         etPasswordRegister = view.findViewById(R.id.et_password_register)
         etConfirmPassword = view.findViewById(R.id.et_confirm_password)
         btnRegister = view.findViewById(R.id.btn_register)
 
-        // ==========================================================
-        // CÓDIGO NUEVO AÑADIDO AQUÍ
-        // Referenciar y añadir listener para el texto "¿Tienes una cuenta?"
-        // ==========================================================
+
         val tvHaveAccount = view.findViewById<TextView>(R.id.tv_have_account)
         tvHaveAccount.setOnClickListener {
             // Navega a la pantalla de Login
             findNavController().navigate(R.id.action_register_to_login)
         }
-        // ==========================================================
-        // FIN DEL CÓDIGO NUEVO
-        // ==========================================================
-
 
         btnRegister.setOnClickListener {
             val name = etNameRegister.text.toString().trim()
@@ -66,16 +56,13 @@ class Register : Fragment() {
             val password = etPasswordRegister.text.toString().trim()
             val confirmPassword = etConfirmPassword.text.toString().trim()
 
-            // Realizar validaciones antes de intentar registrar
             if (validateInput(name, email, password, confirmPassword)) {
                 auth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(requireActivity()) { task ->
                         if (task.isSuccessful) {
-                            // Registro en Firebase Authentication exitoso
                             val user = auth.currentUser
                             val userId = user?.uid
 
-                            // Guardar el nombre del usuario en Firebase Realtime Database
                             if (userId != null) {
                                 val userRef = database.getReference("users").child(userId)
                                 val userData = HashMap<String, String>()
@@ -84,7 +71,6 @@ class Register : Fragment() {
                                     .addOnCompleteListener { dbTask ->
                                         if (dbTask.isSuccessful) {
                                             Toast.makeText(context, "Registro exitoso.", Toast.LENGTH_SHORT).show()
-                                            // Navega a la pantalla de Login
                                             findNavController().navigate(R.id.action_register_to_login)
                                         } else {
                                             Toast.makeText(context, "Error al guardar nombre: ${dbTask.exception?.message}", Toast.LENGTH_LONG).show()
@@ -94,7 +80,6 @@ class Register : Fragment() {
                                 Toast.makeText(context, "Error: UID de usuario nulo.", Toast.LENGTH_SHORT).show()
                             }
                         } else {
-                            // Si el registro falla, muestra un mensaje al usuario.
                             Toast.makeText(context, "Fallo el registro: ${task.exception?.message}", Toast.LENGTH_LONG).show()
                         }
                     }

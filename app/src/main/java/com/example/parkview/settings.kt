@@ -29,17 +29,15 @@ class settings : Fragment() {
         val btnLogout = view.findViewById<AppCompatButton>(R.id.btn_logout)
         val btnBack = view.findViewById<AppCompatButton>(R.id.btn_back_from_settings)
 
-        // Listener para el botón de Cerrar Sesión
         btnLogout.setOnClickListener {
-            auth.signOut() // Cierra la sesión del usuario actual
+            auth.signOut()
             Toast.makeText(context, "Sesión cerrada.", Toast.LENGTH_SHORT).show()
-            // Navega de vuelta a la pantalla de login, limpiando la pila de navegación
-            findNavController().navigate(R.id.login) // Asume que loginFragment es tu punto de entrada para no autenticados
+
+            findNavController().navigate(R.id.action_settings_to_bienvenida)
         }
 
-        // Listener para el botón de Regresar
         btnBack.setOnClickListener {
-            findNavController().popBackStack() // Regresa al fragmento anterior
+            findNavController().popBackStack()
         }
     }
 }

@@ -5,6 +5,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.appcompat.widget.AppCompatButton
 import androidx.navigation.fragment.findNavController
 
@@ -14,26 +15,21 @@ class see_car : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Infla el layout para este fragmento
         return inflater.inflate(R.layout.fragment_see_car, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-
-
-
-        // Referencia al botón de regresar
-        val btnReturn = view.findViewById<AppCompatButton>(R.id.btn_return)
-
-        // Lógica para el click del botón regresar
-        btnReturn.setOnClickListener {
-            // Navega hacia atrás, volviendo al dashboard
-            findNavController().popBackStack()
+        val settingsIcon = view.findViewById<ImageView>(R.id.settings_icon)
+        settingsIcon.setOnClickListener {
+            findNavController().navigate(R.id.action_see_car_to_settings)
         }
 
-        // Puedes añadir la lógica para los otros botones aquí en el futuro
+        val btnReturn = view.findViewById<AppCompatButton>(R.id.btn_return)
+        btnReturn.setOnClickListener {
+            findNavController().popBackStack()
+        }
 
         val btnGoogleMaps = view.findViewById<AppCompatButton>(R.id.btn_google_maps)
         val btnInternalMap = view.findViewById<AppCompatButton>(R.id.btn_internal_map)
@@ -50,7 +46,6 @@ class see_car : Fragment() {
         btnSeeCameras.setOnClickListener {
             findNavController().navigate(R.id.action_see_car_to_camaras)
         }
-        // Por defecto, hacemos que el primer botón aparezca seleccionado
 
         btnGoogleMaps.isSelected = true
     }
