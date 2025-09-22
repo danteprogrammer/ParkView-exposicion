@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
 import com.google.firebase.auth.FirebaseAuth
@@ -44,6 +45,20 @@ class Register : Fragment() {
         etPasswordRegister = view.findViewById(R.id.et_password_register)
         etConfirmPassword = view.findViewById(R.id.et_confirm_password)
         btnRegister = view.findViewById(R.id.btn_register)
+
+        // ==========================================================
+        // CÓDIGO NUEVO AÑADIDO AQUÍ
+        // Referenciar y añadir listener para el texto "¿Tienes una cuenta?"
+        // ==========================================================
+        val tvHaveAccount = view.findViewById<TextView>(R.id.tv_have_account)
+        tvHaveAccount.setOnClickListener {
+            // Navega a la pantalla de Login
+            findNavController().navigate(R.id.action_register_to_login)
+        }
+        // ==========================================================
+        // FIN DEL CÓDIGO NUEVO
+        // ==========================================================
+
 
         btnRegister.setOnClickListener {
             val name = etNameRegister.text.toString().trim()
